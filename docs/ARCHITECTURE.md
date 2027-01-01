@@ -24,7 +24,7 @@ A new checkout attempt clears the success message before validation. This preven
 
 `playwright.config.js` starts `npm run dev`, waits for `/health`, and runs Chromium tests from `tests/`. Tests navigate to `/`, interact with deterministic accessible names and IDs, and assert visible behavior.
 
-The suite covers the four primary bugs plus zero-quantity removal, exact shipping threshold, valid tagged/multi-label email, and malformed domain labels.
+The suite covers the four primary bugs plus zero-quantity removal, exact and below-threshold shipping, valid tagged/multi-label email, malformed domain labels, consecutive-dot local-part rejection, empty-cart checkout errors, and a 390×844 mobile dashboard with no horizontal overflow.
 
 ## Evaluation architecture
 

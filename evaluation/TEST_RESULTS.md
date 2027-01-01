@@ -23,7 +23,11 @@ Tests covered:
 
 Command: `npm run test:report`
 
-Not yet executed in this implementation turn. Run it to generate and verify `playwright-report/index.html`.
+Result: 12 passed, 0 failed, 12 total.
+
+Generated report: `playwright-report/index.html`.
+
+The command completed and printed `HTML report generated at playwright-report/index.html`.
 
 ## Evidence rule
 
