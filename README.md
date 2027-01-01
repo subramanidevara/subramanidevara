@@ -256,37 +256,37 @@ The current implementation preserves working fixes for all four scenarios. The t
 
 ## Screenshots
 
-Add genuine application screenshots here when available. Do not commit placeholder images as evidence of application behavior.
+The following screenshots were captured from the working application with Playwright Chromium. They are genuine browser captures from the live Express server.
 
-### Dashboard
+### Homepage and dashboard
 
-```text
-[Add screenshot: desktop dashboard overview]
-```
+![BugFix Lab homepage dashboard](docs/screenshots/homepage-dashboard.png)
 
-### Shop and cart
+Full-page desktop dashboard showing the hero, environment status, product listing, cart/checkout section, evaluation dashboard, and footer.
 
-```text
-[Add screenshot: three-product listing with cart quantities and totals]
-```
+### Product listing
 
-### Checkout and order status
+![BugFix Lab product listing](docs/screenshots/product-listing.png)
 
-```text
-[Add screenshot: valid checkout confirmation and order count]
-```
+Live shop section showing Arc Desk Lamp, Travel Mug, and Linen Notebook with prices and add-to-cart controls.
 
-### Mobile dashboard
+### Shopping cart
 
-```text
-[Add screenshot: 390x844 mobile viewport]
-```
+![BugFix Lab shopping cart](docs/screenshots/shopping-cart.png)
 
-### Playwright report
+Live cart showing two Arc Desk Lamps, one Travel Mug, quantity controls, subtotal `$119.93`, shipping `$0.00`, total `$119.93`, and checkout form.
 
-```text
-[Add screenshot: Playwright HTML report showing 12 passed]
-```
+### Checkout section
+
+![BugFix Lab checkout form](docs/screenshots/checkout.png)
+
+The application uses a single-page dashboard. This screenshot captures the live checkout form section with email input and Complete checkout button.
+
+### Order confirmation and status
+
+![BugFix Lab order confirmation status](docs/screenshots/order-confirmation-status.png)
+
+Live order status after a valid checkout: `Order 1 confirmed for buyer+tag@example.co.uk.` The screenshot captures the implemented confirmation/status UI; the application does not use a separate checkout route or confirmation page.
 
 ## AI evaluation framework
 
