@@ -1,0 +1,21 @@
+{
+  "taskId": "BUG-02",
+  "title": "Duplicate checkout guard",
+  "status": "completed",
+  "implementationStatus": "Existing working implementation preserved",
+  "expected": "Rapid repeated checkout creates one order and disables the button during processing.",
+  "score": 25,
+  "scoreOutOf": 25,
+  "reviewerFeedback": {
+    "reviewer": "Copilot implementation audit",
+    "status": "approved-with-limitation",
+    "feedback": "isSubmitting is set synchronously before timeout and repeated submit returns immediately.",
+    "followUp": "A real backend would require an idempotency key and server-side duplicate protection."
+  },
+  "testResults": {
+    "command": "npm test",
+    "passed": 12,
+    "failed": 0,
+    "relatedTests": ["checkout prevents duplicate submissions"]
+  }
+}

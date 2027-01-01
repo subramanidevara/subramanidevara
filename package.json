@@ -1,12 +1,14 @@
 {
-  "name": "subramanidevara",
+  "name": "bugfix-lab",
   "version": "1.0.0",
-  "description": "<!-- **subramanidevara/subramanidevara** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.",
-  "main": "index.js",
+  "description": "BugFix Lab: a deterministic Express and Playwright e-commerce evaluation platform.",
+  "main": "server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js",
     "dev": "node server.js",
-    "test:e2e": "playwright test"
+    "test": "playwright test",
+    "test:e2e": "playwright test",
+    "test:report": "playwright test --reporter=html && node -e \"console.log('HTML report generated at playwright-report/index.html')\""
   },
   "repository": {
     "type": "git",

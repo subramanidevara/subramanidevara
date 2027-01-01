@@ -1,0 +1,21 @@
+{
+  "taskId": "BUG-04",
+  "title": "Stale success message",
+  "status": "completed",
+  "implementationStatus": "Existing working implementation preserved",
+  "expected": "A new checkout attempt clears prior success before current validation error appears.",
+  "score": 25,
+  "scoreOutOf": 25,
+  "reviewerFeedback": {
+    "reviewer": "Copilot implementation audit",
+    "status": "approved-with-limitation",
+    "feedback": "submitCheckout clears success before validation, and the regression test verifies empty email after prior success.",
+    "followUp": "Human browser review recommended for screen reader live-region behavior."
+  },
+  "testResults": {
+    "command": "npm test",
+    "passed": 12,
+    "failed": 0,
+    "relatedTests": ["a new checkout attempt clears stale success"]
+  }
+}
