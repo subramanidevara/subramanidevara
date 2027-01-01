@@ -1,0 +1,29 @@
+{
+  "name": "subramanidevara",
+  "version": "1.0.0",
+  "description": "<!-- **subramanidevara/subramanidevara** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "node server.js",
+    "test:e2e": "playwright test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/subramanidevara/subramanidevara.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/subramanidevara/subramanidevara/issues"
+  },
+  "homepage": "https://github.com/subramanidevara/subramanidevara#readme",
+  "dependencies": {
+    "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1"
+  }
+}

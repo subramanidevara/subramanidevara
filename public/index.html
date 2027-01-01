@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="BugFix Lab - a developer testing dashboard for reproducible e-commerce defects." />
+    <title>BugFix Lab | Developer Testing Dashboard</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="BugFix Lab home">
+        <span class="brand-mark" aria-hidden="true">&lt;/&gt;</span>
+        <span>BugFix <strong>Lab</strong></span>
+      </a>
+      <nav aria-label="Dashboard navigation">
+        <a href="#shop">Shop</a>
+        <a href="#cart">Cart</a>
+        <a href="#evaluation">Evaluation</a>
+      </nav>
+      <a class="cart-chip" href="#cart">
+        <span aria-hidden="true">◫</span>
+        <span id="cart-count" aria-live="polite">0 items</span>
+      </a>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-heading">
+        <div>
+          <p class="eyebrow"><span class="pulse-dot"></span> Developer test environment</p>
+          <h1 id="hero-heading">Find it. Reproduce it.<br /><span>Fix it with evidence.</span></h1>
+          <p class="hero-copy">A professional e-commerce sandbox with four intentionally seeded defects, deterministic Playwright targets, and a clean checkout flow.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#shop">Start testing <span aria-hidden="true">→</span></a>
+            <a class="button button-secondary" href="#evaluation">View evaluation dashboard</a>
+          </div>
+        </div>
+        <aside class="hero-console" aria-label="Environment status">
+          <div class="console-header">
+            <span>LAB.STATUS</span>
+            <span class="online"><i></i> ONLINE</span>
+          </div>
+          <div class="console-line"><span>ENV</span><code>local / express</code></div>
+          <div class="console-line"><span>PORT</span><code>3000</code></div>
+          <div class="console-line"><span>RUNNER</span><code>playwright / chromium</code></div>
+          <div class="console-line"><span>DEFECTS</span><code>04 seeded</code></div>
+          <div class="console-result">
+            <span class="console-icon" aria-hidden="true">⌁</span>
+            <div><strong>Sandbox ready</strong><small>All test surfaces available</small></div>
+          </div>
+        </aside>
+      </section>
+
+      <section id="shop" class="shop-section" aria-labelledby="shop-heading">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Test surface 01</p>
+            <h2 id="shop-heading">E-commerce shop</h2>
+          </div>
+          <p>Add products, change quantities, and verify totals in the cart.</p>
+        </div>
+        <div id="products" class="product-grid"></div>
+      </section>
+
+      <section id="cart" class="cart-section" aria-labelledby="cart-heading">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Test surface 02</p>
+            <h2 id="cart-heading">Cart & checkout</h2>
+          </div>
+          <p id="cart-summary">Your cart is empty.</p>
+        </div>
+
+        <div class="cart-layout">
+          <div id="cart-items" class="cart-items" aria-live="polite"></div>
+          <aside class="summary-panel" aria-labelledby="summary-heading">
+            <div class="panel-title">
+              <h3 id="summary-heading">Order summary</h3>
+              <span>USD</span>
+            </div>
+            <dl class="totals">
+              <div><dt>Subtotal</dt><dd id="subtotal">$0.00</dd></div>
+              <div><dt>Shipping</dt><dd id="shipping">$0.00</dd></div>
+              <div class="total-row"><dt>Total</dt><dd id="total">$0.00</dd></div>
+            </dl>
+
+            <form id="checkout-form" novalidate>
+              <label for="email">Email for receipt</label>
+              <div class="input-wrap">
+                <span aria-hidden="true">@</span>
+                <input id="email" name="email" type="email" autocomplete="email" placeholder="developer@example.com" />
+              </div>
+              <p id="email-error" class="error" role="alert"></p>
+              <button id="checkout-button" class="checkout-button" type="submit">
+                <span>Complete checkout</span><span aria-hidden="true">→</span>
+              </button>
+            </form>
+            <div id="status-message" class="status-message" role="status" aria-live="polite">
+              <span class="status-icon" aria-hidden="true">i</span>
+              <div>
+                <strong>Order status</strong>
+                <p id="success-message"></p>
+              </div>
+            </div>
+            <p id="order-count" class="order-count">Completed orders: 0</p>
+          </aside>
+        </div>
+      </section>
+
+      <section id="evaluation" class="evaluation-section" aria-labelledby="evaluation-heading">
+        <div class="evaluation-header">
+          <div>
+            <p class="section-kicker">AI coding evaluation</p>
+            <h2 id="evaluation-heading">Evaluation dashboard</h2>
+            <p>Four deterministic defects are seeded into the frontend. Fix them, then run the Playwright suite to verify each target.</p>
+          </div>
+          <div class="evaluation-score">
+            <span>Seeded defects</span>
+            <strong>04</strong>
+            <small>of 04 evaluation targets</small>
+          </div>
+        </div>
+
+        <div class="metrics" aria-label="Evaluation metrics">
+          <div><span>Test runner</span><strong>Playwright</strong></div>
+          <div><span>Browser</span><strong>Chromium</strong></div>
+          <div><span>Server</span><strong>Express :3000</strong></div>
+          <div><span>Evaluation targets</span><strong>4 defects</strong></div>
+        </div>
+
+        <div class="scenario-grid">
+          <article class="scenario-card">
+            <div class="scenario-top"><span>BUG-01</span><span class="seeded">Seeded</span></div>
+            <h3>Quantity-aware total</h3>
+            <p>Adding two lamps should calculate the cart subtotal and total from quantity × unit price.</p>
+            <code>cart total uses quantity</code>
+          </article>
+          <article class="scenario-card">
+            <div class="scenario-top"><span>BUG-02</span><span class="seeded">Seeded</span></div>
+            <h3>Duplicate submission guard</h3>
+            <p>A rapid double checkout should create one order, not two concurrent orders.</p>
+            <code>checkout prevents duplicate submissions</code>
+          </article>
+          <article class="scenario-card">
+            <div class="scenario-top"><span>BUG-03</span><span class="seeded">Seeded</span></div>
+            <h3>Strict email domain</h3>
+            <p>A malformed domain with consecutive dots should be rejected before checkout.</p>
+            <code>email validation rejects malformed domain</code>
+          </article>
+          <article class="scenario-card">
+            <div class="scenario-top"><span>BUG-04</span><span class="seeded">Seeded</span></div>
+            <h3>Clear stale order status</h3>
+            <p>Starting a new checkout attempt should clear the previous successful order message.</p>
+            <code>new checkout attempt clears stale success</code>
+          </article>
+        </div>
+
+        <div class="command-panel">
+          <div>
+            <span>Verification command</span>
+            <code id="test-command">npm run test:e2e</code>
+          </div>
+          <button id="copy-command" type="button" aria-label="Copy Playwright test command">Copy command</button>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="brand footer-brand"><span class="brand-mark" aria-hidden="true">&lt;/&gt;</span><span>BugFix <strong>Lab</strong></span></div>
+      <p>Express sandbox · Playwright evaluation · Local developer testing</p>
+      <a href="#shop">Back to test surface ↑</a>
+    </footer>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
